@@ -9,7 +9,7 @@ import { enhanceHtmlWithInternalLinks } from '@/utils/autoLinker';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-export const revalidate = 3600;
+export const dynamic = 'force-dynamic';
 
 type Props = {
     params: Promise<{
