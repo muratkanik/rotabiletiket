@@ -18,74 +18,80 @@ import { WhatsAppButton } from '@/components/layout/WhatsAppButton';
 const inter = Inter({ subsets: ['latin'] });
 
 export async function generateMetadata(): Promise<Metadata> {
-    const seo = await getSiteSettings('global_seo');
-    return {
-        title: seo?.default_title || 'Rotabil Etiket | Endüstriyel Barkod ve Etiket Çözümleri',
-        description: seo?.default_description || 'Yüksek kaliteli etiket üretimi, barkod yazıcılar ve ribon çözümleri. Endüstriyel ihtiyaçlarınız için profesyonel çözüm ortağınız.',
-        openGraph: {
-            images: [seo?.og_image_url || '/logo.png']
-        },
-        alternates: {
-            languages: {
-                'x-default': '/',
-                'tr': '/tr',
-                'en': '/en',
-                'de': '/de',
-                'fr': '/fr',
-                'ar': '/ar'
-            }
-        },
-        icons: {
-            icon: '/icon.png',
-            shortcut: '/icon.png',
-            apple: '/icon.png',
-        }
-    };
+  const seo = await getSiteSettings('global_seo');
+  return {
+    // Canonical host. Required so that the relative `canonical` below and the
+    // hreflang entries resolve to absolute URLs on the www domain.
+    metadataBase: new URL('https://www.rotabiletiket.com'),
+    title: seo?.default_title || 'Rotabil Etiket | Endüstriyel Barkod ve Etiket Çözümleri',
+    description: seo?.default_description || 'Yüksek kaliteli etiket üretimi, barkod yazıcılar ve ribon çözümleri. Endüstriyel ihtiyaçlarınız için profesyonel çözüm ortağınız.',
+    openGraph: {
+      images: [seo?.og_image_url || '/logo.png']
+    },
+    alternates: {
+      // './' resolves to the current route, so every page gets its own
+      // canonical instead of all pages pointing at the home page.
+      canonical: './',
+      languages: {
+        'x-default': '/',
+        'tr': '/tr',
+        'en': '/en',
+        'de': '/de',
+        'fr': '/fr',
+        'ar': '/ar'
+      }
+    },
+    icons: {
+      icon: '/icon.png',
+      shortcut: '/icon.png',
+      apple: '/icon.png',
+    }
+  };
 }
 
 export default async function RootLayout({
-    children,
-    params,
+  children,
+  params,
 }: {
-    children: React.ReactNode;
-    params: Promise<{ locale: string }>;
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
 }) {
-    const { locale } = await params;
+  const { locale } = await params;
 
-    // Ensure that the incoming `locale` is valid
-    if (!routing.locales.includes(locale as any)) {
-        notFound();
-    }
+  // Ensure that the incoming `locale` is valid
+  if (!routing.locales.includes(locale as any)) {
+    notFound();
+  }
 
-    // Enable static rendering
-    setRequestLocale(locale);
+  // Enable static rendering
+  setRequestLocale(locale);
 
-    // Providing all messages to the client
-    // side is the easiest way to get started
-    const messages = await getMessages();
+  // Providing all messages to the client
+  // side is the easiest way to get started
+  const messages = await getMessages();
 
-    // Fetch contact info for WhatsApp
-    const contactInfo = await getSiteSettings('contact_info');
-    const whatsappNumber = contactInfo?.whatsapp || '+90 555 965 89 18';
+  // Fetch contact info for WhatsApp
+  const contactInfo = await getSiteSettings('contact_info');
+  const whatsappNumber = contactInfo?.whatsapp || '+90 555 965 89 18';
 
-    return (
-        <html lang={locale}>
-            <head>
-                <OrganizationSchema />
-                <SEOScripts />
-            </head>
-            <body className={`${inter.className} antialiased overflow-x-hidden`}>
-                <SEOBodyScripts />
-                <NextIntlClientProvider messages={messages}>
-                    <AnalyticsTracker />
-                    <Navbar />
-                    {children}
-                    <Footer locale={locale} />
-                    <CookieBanner locale={locale} />
-                    <WhatsAppButton phoneNumber={whatsappNumber} />
-                    <Toaster />
-                </NextIntlClientProvider>
-            </body>
-        </html>
-    );
+  return (
+    <html lang={locale}>
+      <head>
+        <OrganizationSchema />
+        <SEOScripts />
+      </head>
+      <body className={`${inter.className} antialiased overflow-x-hidden`}>
+        <SEOBodyScripts />
+        <NextIntlClientProvider messages={messages}>
+          <AnalyticsTracker />
+          <Navbar />
+          {children}
+          <Footer locale={locale} />
+          <CookieBanner locale={locale} />
+          <WhatsAppButton phoneNumber={whatsappNumber} />
+          <Toaster />
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
 }
