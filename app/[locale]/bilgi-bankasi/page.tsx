@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('KnowledgeBase');
     return {
         title: `${t('title')} - Rotabil Etiket`,
-        description: t('description'),
+        description: t('headerDescription'),
     };
 }
 
