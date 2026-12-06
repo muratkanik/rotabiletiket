@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ProductDetailPage({ params }: { params: Promise<{ slug: string, category: string }> }) {
     const { slug, category } = await params;
     const locale = await getLocale();
-    const t = await getTranslations('Common');
+    const tNav = await getTranslations('Navigation');
     const tProducts = await getTranslations('Products');
 
     const product = await getLocalizedProduct(slug, locale);
@@ -67,7 +67,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
         },
         offers: {
             '@type': 'Offer',
-            url: `https://rotabiletiket.com/${locale}/urunler/${category}/${product.slug}`, // Update URL to include locale
+            url: `https://www.rotabiletiket.com/${locale}/urunler/${category}/${product.slug}`, // Update URL to include locale
             priceCurrency: 'TRY',
             price: '0.00',
             availability: 'https://schema.org/InStock',
@@ -117,26 +117,26 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             {
                 '@type': 'ListItem',
                 position: 1,
-                name: 'Anasayfa',
-                item: `https://rotabiletiket.com/${locale}`
+                name: tNav('home'),
+                item: `https://www.rotabiletiket.com/${locale}`
             },
             {
                 '@type': 'ListItem',
                 position: 2,
-                name: 'Ürünler',
-                item: `https://rotabiletiket.com/${locale}/urunler`
+                name: tNav('products'),
+                item: `https://www.rotabiletiket.com/${locale}/urunler`
             },
             {
                 '@type': 'ListItem',
                 position: 3,
                 name: product.categories?.title || category,
-                item: `https://rotabiletiket.com/${locale}/urunler/${category}`
+                item: `https://www.rotabiletiket.com/${locale}/urunler/${category}`
             },
             {
                 '@type': 'ListItem',
                 position: 4,
                 name: product.title,
-                item: `https://rotabiletiket.com/${locale}/urunler/${category}/${product.slug}`
+                item: `https://www.rotabiletiket.com/${locale}/urunler/${category}/${product.slug}`
             }
         ]
     };
@@ -155,8 +155,8 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             <div className="container px-4 md:px-6 py-12">
                 {/* Breadcrumb */}
                 <Breadcrumb items={[
-                    { label: t('Navigation.home') || 'Anasayfa', href: `/${locale}` },
-                    { label: t('Navigation.products') || 'Ürünler', href: `/${locale}/urunler` },
+                    { label: tNav('home'), href: `/${locale}` },
+                    { label: tNav('products'), href: `/${locale}/urunler` },
                     { label: product.categories?.title || category, href: `/${locale}/urunler/${category}` },
                     { label: product.title }
                 ]} />
