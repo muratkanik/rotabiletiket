@@ -12,6 +12,54 @@ import { ProductDurability, ProductDocuments, ProductFAQ } from '@/components/pr
 
 export const revalidate = 3600;
 
+// Bazi urunlerde seo_description / description_html alani veri tarafinda
+// "Icerik Bulunamadi" yer tutucusu ile kayitli. Bu metin meta description
+// olarak basiliyordu; ~130 urun sayfasi ayni, bilgi tasimayan aciklamayi
+// paylasiyordu. Yer tutucuyu bos kabul edip urunun kendi basligi ve
+// kategorisinden sayfa bazli benzersiz bir aciklama uretiyoruz.
+const DESCRIPTION_PLACEHOLDERS = ['icerik bulunamadi', 'urun bulunamadi'];
+
+// Yer tutucu karsilastirmasi icin Turkce karakterleri ASCII'ye katlar.
+// Katlama kucuk harfe cevirmeden ONCE yapilir: 'I'.toLowerCase() JS'de
+// i + U+0307 (birlesen nokta) uretir ve sonradan katlama kaciriyordu.
+function foldTr(value: string) {
+    return value
+        .replace(/[\u0130\u0131\u00EF]/g, 'i')
+        .replace(/[\u00E7\u00C7]/g, 'c')
+        .replace(/[\u011F\u011E]/g, 'g')
+        .replace(/[\u00F6\u00D6]/g, 'o')
+        .replace(/[\u015F\u015E]/g, 's')
+        .replace(/[\u00FC\u00DC]/g, 'u')
+        .toLowerCase()
+        .replace(/\u0307/g, '');
+}
+
+function cleanMetaText(value?: string | null) {
+    const text = (value ?? '')
+        .replace(/<[^>]*>?/gm, ' ')
+        .replace(/&nbsp;/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    if (!text) return '';
+    return DESCRIPTION_PLACEHOLDERS.includes(foldTr(text)) ? '' : text;
+}
+
+function buildProductDescription(product: any) {
+    const seo = cleanMetaText(product?.seo_description);
+    if (seo) return seo.substring(0, 160);
+
+    const body = cleanMetaText(product?.description_html);
+    if (body) return body.substring(0, 160);
+
+    const title = cleanMetaText(product?.title);
+    const tail = 'Rotabil Etiket \u00FCr\u00FCn sayfas\u0131: teknik \u00F6zellikler, stok durumu ve fiyat teklifi i\u00E7in bizimle ileti\u015Fime ge\u00E7in.';
+    if (!title) return tail;
+
+    const category = cleanMetaText(product?.category?.title);
+    const subject = category ? `${title} \u2013 ${category} kategorisi` : title;
+    return `${subject}. ${tail}`.substring(0, 300);
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
     const locale = await getLocale();
@@ -26,7 +74,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
     return {
         title: product.seo_title || `${product.title} | Rotabil Etiket`,
-        description: product.seo_description || product.description_html?.replace(/<[^>]*>?/gm, '').substring(0, 160) || product.title,
+        description: buildProductDescription(product),
         keywords: product.keywords || ''
     }
 }
@@ -60,7 +108,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
         '@type': 'Product',
         name: product.seo_title || product.title,
         image: mainImage,
-        description: product.seo_description || product.description_html?.replace(/<[^>]*>?/gm, '').substring(0, 160),
+        description: buildProductDescription(product),
         brand: {
             '@type': 'Brand',
             name: 'Rotabil Etiket',
