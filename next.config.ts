@@ -42,6 +42,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: '/:locale(tr|en|de|ar|fr)/cozumler', destination: '/:locale/sektorel-cozumler', permanent: true },
+      { source: '/cozumler', destination: '/sektorel-cozumler', permanent: true },
       {
         source: '/:locale(tr|en|de|ar|fr)/urunler/etiketler',
         destination: '/:locale/urunler/etiket-cozumleri-ile-marka-bilinirliginizi-artirin',
