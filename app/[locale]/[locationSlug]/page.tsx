@@ -37,11 +37,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locationS
         return {};
     }
     
-    const name = location.district || location.city;
+    const name = location.district ? `${location.city} ${location.district}` : location.city;
     const isCity = !location.district;
     
     return {
-        title: `${name} Etiket Üreticisi ve İmalatı | Tüm Ölçülerde Hızlı Teslimat - Rotabil Etiket`,
+        title: `${name} Etiket Üreticisi ve İmalatı | Rotabil Etiket`,
         description: `Rotabil Etiket olarak ${name} ve çevresindeki işletmeler için her ölçüde ve türde etiket üretim ihtiyaçlarınızı karşılıyoruz. ${name} etiket firması arıyorsanız, üretici fiyatlarıyla garantili ürünler.`,
         keywords: `${name} etiket, ${name} etiket firmaları, ${name} etiket üreticisi, ${name} etiket imalatı, ${name} rulo etiket, barkod etiketi ${name}, kuşe etiket ${name}`,
     };
@@ -62,7 +62,7 @@ export default async function LocationSEOPage({ params }: { params: Promise<{ lo
         notFound();
     }
     
-    const name = location.district || location.city;
+    const name = location.district ? `${location.city} ${location.district}` : location.city;
     const contactInfo = await getSiteSettings('contact_info');
 
     const jsonLd = {
