@@ -17,14 +17,47 @@ import { WhatsAppButton } from '@/components/layout/WhatsAppButton';
 
 const inter = Inter({ subsets: ['latin'] });
 
-export async function generateMetadata(): Promise<Metadata> {
+// Locale-specific home-page metadata.
+// Taken verbatim from the hero heading/subheading already published on each
+// locale's home page, so /en, /de, /fr and /ar no longer inherit the Turkish
+// global_seo title and description (duplicate metadata across the hreflang set).
+const LOCALE_SEO: Record<string, { title: string; description: string }> = {
+  en: {
+    title: 'Rotabil Etiket | Direct from Manufacturer Label & Ribbon Solutions',
+    description:
+      'No middlemen, no commission. Reach directly to label and barcode products produced in our factory in Istanbul with our 20 years of experience.',
+  },
+  de: {
+    title: 'Rotabil Etiket | Direkt vom Hersteller Etiketten & Farbband Lösungen',
+    description:
+      'Keine Zwischenhändler, keine Provision. Erreichen Sie direkt Etiketten- und Barcode-Produkte, die in unserer Fabrik in Istanbul mit 20 Jahren Erfahrung hergestellt werden.',
+  },
+  fr: {
+    title: 'Rotabil Etiket | Directement du Fabricant Solutions Étiquettes & Rubans',
+    description:
+      "Pas d'intermédiaires, pas de commission. Accédez directement aux produits d'étiquetage et de code-barres fabriqués dans notre usine d'Istanbul avec nos 20 ans d'expérience.",
+  },
+  ar: {
+    title: 'Rotabil Etiket | حلول الملصقات والشرائط مباشرة من الشركة المصنعة',
+    description:
+      'لا وسطاء، لا عمولة. احصل مباشرة على منتجات الملصقات والباركود المنتجة في مصنعنا في إسطنبول بخبرة 20 عامًا.',
+  },
+};
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const localeSeo = LOCALE_SEO[locale];
   const seo = await getSiteSettings('global_seo');
   return {
     // Canonical host. Required so that the relative `canonical` below and the
     // hreflang entries resolve to absolute URLs on the www domain.
     metadataBase: new URL('https://www.rotabiletiket.com'),
-    title: seo?.default_title || 'Rotabil Etiket | Endüstriyel Barkod ve Etiket Çözümleri',
-    description: seo?.default_description || 'Yüksek kaliteli etiket üretimi, barkod yazıcılar ve ribon çözümleri. Endüstriyel ihtiyaçlarınız için profesyonel çözüm ortağınız.',
+    title: localeSeo?.title || seo?.default_title || 'Rotabil Etiket | Endüstriyel Barkod ve Etiket Çözümleri',
+    description: localeSeo?.description || seo?.default_description || 'Yüksek kaliteli etiket üretimi, barkod yazıcılar ve ribon çözümleri. Endüstriyel ihtiyaçlarınız için profesyonel çözüm ortağınız.',
     openGraph: {
       images: [seo?.og_image_url || '/logo.png']
     },
