@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     const { locale } = await params;
     return {
         title: locale === 'tr' ? 'Ürün Kategorilerimiz | Rotabil Etiket' : 'Our Products | Rotabil Etiket',
-        description: locale === 'tr' ? 'Tüm ürün kategorilerimiz ve endüstriyel etiketleme çözümleri.' : 'Our comprehensive range of high-quality industrial labels and barcode solutions.'
+                description: locale === 'tr' ? 'Rulo etiketler, ribonlar, barkod yazıcılar, el terminalleri, barkod okuyucular ve RFID çözümleri: Rotabil Etiket’in tüm ürün kategorilerini keşfedin.' : 'Roll labels, ribbons, barcode printers, handheld terminals, barcode scanners and RFID solutions: explore all Rotabil Etiket product categories.'
     };
 }
 
