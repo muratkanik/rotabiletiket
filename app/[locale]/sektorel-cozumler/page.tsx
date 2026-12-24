@@ -7,7 +7,7 @@ import { ArrowRight } from 'lucide-react';
 export const revalidate = 3600;
 export const metadata = {
     title: 'Sektörel Çözümler | Rotabil Etiket',
-    description: 'Farklı sektörlere özel endüstriyel etiketleme çözümlerimiz.'
+        description: 'Gıda, ağaç, tekstil, sağlık, demir çelik, kuyumcu ve bilişim sektörlerine özel endüstriyel etiket çözümleri. Her sektörün ihtiyacına göre geliştirildi.'
 }
 
 export default async function SectorsPage({ params }: { params: Promise<{ locale: string }> }) {

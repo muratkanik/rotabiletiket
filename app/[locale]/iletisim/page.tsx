@@ -6,7 +6,7 @@ import { ContactForm } from "@/components/contact/ContactForm";
 
 export const metadata = {
     title: 'İletişim | Rotabil Etiket',
-    description: 'Rotabil Etiket iletişim bilgileri. Adres, telefon ve e-posta.'
+        description: 'Rotabil Etiket iletişim bilgileri: Kurtköy-Pendik/İstanbul adresi, +90 216 595 03 23 telefon, e-posta ve mesaj formu. Hafta içi 08:30-18:00.'
 }
 
 import { getTranslations } from "next-intl/server";
