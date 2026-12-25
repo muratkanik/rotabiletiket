@@ -16,7 +16,9 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
     const policyData = await getSiteSettings('privacy_policy');
 
     // Fallback to 'tr' if current locale is empty, or empty string
-    const content = policyData?.[locale] || policyData?.['tr'] || '';
+    const rawContent = policyData?.[locale] || policyData?.['tr'] || '';
+    // Sayfa basliginda zaten bir H1 var; icerikten gelen H1'leri H2'ye indiriyoruz (tek H1 kurali).
+    const content = String(rawContent).replace(/<(\/?)h1\b([^>]*)>/gi, '<$1h2$2>');
 
     return (
         <main className="min-h-screen bg-slate-50">

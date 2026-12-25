@@ -11,7 +11,9 @@ export default async function UserAgreementPage({ params }: { params: Promise<{ 
     const { locale } = await params;
     const agreementData = await getSiteSettings('user_agreement');
 
-    const content = agreementData?.[locale] || agreementData?.['tr'] || '';
+    const rawContent = agreementData?.[locale] || agreementData?.['tr'] || '';
+    // Sayfa basliginda zaten bir H1 var; icerikten gelen H1'leri H2'ye indiriyoruz (tek H1 kurali).
+    const content = String(rawContent).replace(/<(\/?)h1\b([^>]*)>/gi, '<$1h2$2>');
 
     return (
         <main className="min-h-screen bg-slate-50">

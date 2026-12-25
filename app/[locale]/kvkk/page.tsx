@@ -13,7 +13,9 @@ export default async function KVKKPage({ params }: { params: Promise<{ locale: s
     const kvkkData = await getSiteSettings('kvkk');
 
     // Fallback logic
-    const content = kvkkData?.[locale] || kvkkData?.['tr'] || '';
+    const rawContent = kvkkData?.[locale] || kvkkData?.['tr'] || '';
+    // Sayfa basliginda zaten bir H1 var; icerikten gelen H1'leri H2'ye indiriyoruz (tek H1 kurali).
+    const content = String(rawContent).replace(/<(\/?)h1\b([^>]*)>/gi, '<$1h2$2>');
 
     return (
         <main className="min-h-screen bg-slate-50">
